@@ -23,10 +23,20 @@ What I want to know is
 
 - How reliable the connection is over time
 - How little data it is possible to be sending over time and keep the connection up
-- How network unreliability (e.g. reconnections) affects data usage
+- How network unreliability (e.g. reconnections) affects data usage[
 - How to optimise MQTT usage
 - How to optimise TCP data usage (where not covered by MQTT optimisation)
 - Whether I should look at alternative protocols such as MQTT-SN
 
 ## Initial test setup
+
+- [Mosquitto](https://mosquitto.org) MQTT broker installed on a cloud system
+- [tshark](https://tshark.dev/) command line packet capture tool on the same system
+- Client test code to bring up SIM800L modem, connect to the broker and publish/subscribe to messages
+
+With this setup I can start generating some packet capture logs on the server which should correspond to total billable cellular data
+
+On the client side I have also instrumented the PubSubClient with some byte counters for MQTT Tx/Rx counts to give a comparative indication
+
+### Test One
 
