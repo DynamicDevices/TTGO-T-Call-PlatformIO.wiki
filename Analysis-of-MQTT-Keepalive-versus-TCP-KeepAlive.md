@@ -11,7 +11,7 @@ As a starting point a test setup is to use:
 - ESP32
 - SIM800L 2G modem
 
-e.g. TTGO-T-CALL fits the bill
+e.g. [TTGO-T-CALL](https://github.com/Xinyuan-LilyGO/LilyGo-T-Call-SIM800) fits the bill
 
 ### Software
 
