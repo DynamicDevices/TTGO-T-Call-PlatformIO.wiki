@@ -8,16 +8,16 @@ As a starting point a test setup is to use:
 
 ### Hardware
 
-- ESP32
-- SIM800L 2G modem
+- Espressif [ESP32](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) microcontroller
+- [SIM800L](https://www.elecrow.com/wiki/images/2/20/SIM800_Series_AT_Command_Manual_V1.09.pdf) 2G modem
 
 e.g. [TTGO-T-CALL](https://github.com/Xinyuan-LilyGO/LilyGo-T-Call-SIM800) fits the bill
 
 ### Software
 
-- Platform.io IDE
-- TinyGSM (cellular modem support)
-- PubSubClient (MQTT protocol support)
+- [Platform.io](https://platformio.org/platformio-ide) IDE
+- [TinyGSM](https://github.com/vshymanskyy/TinyGSM) (cellular modem support)
+- [PubSubClient](https://github.com/knolleary/pubsubclient) (MQTT protocol support)
 
 What I want to know is
 
