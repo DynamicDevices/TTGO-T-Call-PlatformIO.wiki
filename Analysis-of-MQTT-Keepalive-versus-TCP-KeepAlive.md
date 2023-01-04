@@ -28,5 +28,5 @@ What I want to know is
 - How to optimise TCP data usage (where not covered by MQTT optimisation)
 - Whether I should look at alternative protocols such as MQTT-SN
 
-## Initial testing
+## Initial test setup
 
