@@ -38,7 +38,7 @@ With this setup I can start generating some packet capture logs on the server wh
 
 On the client side I have also instrumented the PubSubClient with some byte counters for MQTT Tx/Rx counts to give a comparative indication
 
-### Test One
+### Test One - Establishing a baseline using default settings
 
 This can be found on branch [test-1](https://github.com/DynamicDevices/TTGO-T-Call-PlatformIO/tree/test-1)
 
