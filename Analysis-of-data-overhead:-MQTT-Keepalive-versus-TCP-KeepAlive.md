@@ -121,3 +121,7 @@ Then ongoing MQTT KeepAlives every 15s
    29 54.457920290   10.21.21.9 ? 193.181.246.91 MQTT 56 Ping Response
    30 55.080832808 193.181.246.91 ? 10.21.21.9   TCP 54 4444 ? 1883 [ACK] Seq=182 Ack=12 Win=10880 Len=0
 ```
+
+NOTE: That the MQTT KeepAlive messaging requires 3 TCP packets as there is a TCP ACK packet
+
+This totals to 166 bytes per KeepAlive or at 15s intervals 664 bytes/minute => 39Kb/hour => 1MB/day => 28Mb/month
