@@ -136,3 +136,6 @@ Then ongoing MQTT KeepAlives every 15s
 NOTE: That the MQTT KeepAlive messaging requires 3 TCP packets as there is a TCP ACK packet
 
 This totals to 166 bytes per KeepAlive or at 15s intervals 664 bytes/minute => 39Kb/hour => 1MB/day => 28Mb/month
+
+NOTE: That this is *just* for KeepAlive connection maintenance not any additional published data or message subscriptions.
+
