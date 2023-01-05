@@ -94,7 +94,18 @@ The results are
 
 This breaks down into connection overhead including TCP connect, initial publication and subscription
 
-Byte count totals to 818 bytes. This could be reduced by
+Byte count totals to 818 bytes.
+
+For comparison the PubSubHandler has sent the following MQTT Tx/Rx byte counts
+
+```
+14:51:33.840 > Connecting to mqtt.dynamicdevices.co.uk success
+14:51:34.926 > Publishing: GsmClientTest/868428046260778/lwtstatus: ONLINE
+14:51:34.958 > === MQTT CONNECTED ===
+14:51:58.073 > ##### PubSubClient Tx Bytes: 181, Rx Bytes: 11
+```
+
+This could be reduced by
 - reducing topic string length (MQTT-SN?)
 - reducing data payload length
 - not publishing initial message (Q. will state come ONLINE without this?)
