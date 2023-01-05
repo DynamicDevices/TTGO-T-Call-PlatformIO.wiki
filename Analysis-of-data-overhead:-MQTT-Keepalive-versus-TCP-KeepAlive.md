@@ -40,3 +40,18 @@ On the client side I have also instrumented the PubSubClient with some byte coun
 
 ### Test One
 
+This can be found on branch [test-1](https://github.com/DynamicDevices/TTGO-T-Call-PlatformIO/tree/test-1)
+
+- TCP Keep Alive is not set so should be modem default of 7200s
+- MQTT Keep Alive is not set so should be PubSubClient default of 15s
+
+The code will
+
+- Initialise the modem
+- Connect to the GSM cell
+- Bring up a data context
+- Connect to the MQTT broker
+- Publish a message
+- Send Keep Alives at 20s
+- Publish telemetry message every 60 minutes
+
