@@ -226,6 +226,6 @@ This totals to 108 bytes per KeepAlive or at 15s intervals 432 bytes/minute => 2
 This can be found on branch [test-3](https://github.com/DynamicDevices/TTGO-T-Call-PlatformIO/tree/test-3)
 
 - TCP Keep Alive is set 3600s or 1 hour.
-- MQTT Keep Alive set to 65535s we will effectively ignore MQTT KeepAlives for this test#
+- MQTT Keep Alive set to 65535s we will effectively ignore MQTT KeepAlives for this test
 
 TBD
