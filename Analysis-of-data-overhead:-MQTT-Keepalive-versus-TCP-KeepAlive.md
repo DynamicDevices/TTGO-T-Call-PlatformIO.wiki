@@ -219,7 +219,7 @@ Then we have the ongoing TCP KeepAlive messages which here are 2 packets, just t
 
 This totals to 108 bytes per KeepAlive or at 15s intervals 432 bytes/minute => 25 Kb/hour => 607 MB/day => 18 Mb/month
 
-** Clearly using TCP KeepAlives versus MQTT KeepAlives significantly reduces data usage e.g. 64% **
+**Clearly using TCP KeepAlives versus MQTT KeepAlives significantly reduces data usage e.g. 64%**
 
 ### Test Three - Setting TCP KeepAlive at a longer interval
 
