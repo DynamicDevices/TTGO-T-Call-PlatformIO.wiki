@@ -228,4 +228,20 @@ This can be found on branch [test-3](https://github.com/DynamicDevices/TTGO-T-Ca
 - TCP Keep Alive is set 3600s or 1 hour.
 - MQTT Keep Alive set to 65535s we will effectively ignore MQTT KeepAlives for this test
 
+Other test behaviour is as in Test One
+
+On the server side we run tshark with
+
+`tshark -P -b duration:3600 -f "net 193.181.0.0/16" -w ./mqtt-test-1.pcap`
+
+This is to capture the subnet the modem connections are coming in on as IP addresses change each time, and logs to file
+
+#### Results & Analysis
+
+The results are
+
+```
 TBD
+```
+
+KeepAlive Total is expected to be 108 bytes per KeepAlive or at 60s intervals 108 bytes/hour => 2.5Kb/day => 80 Kb/month
