@@ -244,4 +244,4 @@ The results are
 TBD
 ```
 
-KeepAlive Total is expected to be 108 bytes per KeepAlive or at 60s intervals 108 bytes/hour => 2.5Kb/day => 80 Kb/month
+KeepAlive Total is expected to be 108 bytes per KeepAlive or at 60s intervals 108 bytes/hour => 2.5Kb/day => 76 Kb/month
