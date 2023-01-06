@@ -191,3 +191,30 @@ The results are
    41 285.207853921   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=
 ```
 
+The initial connect is the same as in test one
+
+```
+    4 39.810819549 193.181.246.227 ? 10.21.21.9   TCP 78 14240 ? 1883 [SYN] Seq=0 Win=10880 Len=0 MSS=1360 WS=1 SACK_PERM=1 TSval=4316 TSecr=0
+    5 39.810841952   10.21.21.9 ? 193.181.246.227 TCP 66 1883 ? 14240 [SYN, ACK] Seq=0 Ack=1 Win=64240 Len=0 MSS=1460 SACK_PERM=1 WS=128
+    6 40.047828120 193.181.246.227 ? 10.21.21.9   TCP 54 14240 ? 1883 [ACK] Seq=1 Ack=1 Win=10880 Len=0
+    7 40.226250994 193.181.246.227 ? 10.21.21.9   MQTT 143 Connect Command
+    8 40.226296065   10.21.21.9 ? 193.181.246.227 TCP 54 1883 ? 14240 [ACK] Seq=1 Ack=90 Win=64256 Len=0
+   10 40.226717638   10.21.21.9 ? 193.181.246.227 MQTT 58 Connect Ack
+   11 40.588082612 193.181.246.227 ? 10.21.21.9   MQTT 103 Publish Message [GsmClientTest/868428046260778/lwtstatus]
+   12 40.631984087   10.21.21.9 ? 193.181.246.227 TCP 54 1883 ? 14240 [ACK] Seq=5 Ack=139 Win=64256 Len=0
+   13 40.647014276 193.181.246.227 ? 10.21.21.9   MQTT 95 Subscribe Request (id=2) [GsmClientTest/868428046260778/cmnd]
+   14 40.647034018   10.21.21.9 ? 193.181.246.227 TCP 54 1883 ? 14240 [ACK] Seq=5 Ack=180 Win=64256 Len=0
+   15 40.647165037   10.21.21.9 ? 193.181.246.227 MQTT 59 Subscribe Ack (id=2)
+   17 41.128348601 193.181.246.227 ? 10.21.21.9   TCP 54 14240 ? 1883 [ACK] Seq=180 Ack=10 Win=10880 Len=0
+```
+
+Total bytes here are 872. This is about the same as in test-one (Should be the same but I think there's an extra ACK in here)
+
+Then we have the ongoing TCP KeepAlive messages which here are 2 packets, just the Keep-Alive and the ACK
+
+```
+   24 71.205810275 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   25 71.205833297   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=0
+```
+
+This totals to 108 bytes per KeepAlive or at 15s intervals 432 bytes/minute => 25 Kb/hour => 607 MB/day => 18 Mb/month
