@@ -141,3 +141,53 @@ This totals to 166 bytes per KeepAlive or at 15s intervals 664 bytes/minute => 3
 
 NOTE: That this is *just* for KeepAlive connection maintenance not any additional published data or message subscriptions.
 
+### Test Two - Replacing MQTT KeepAlives with TCP KeepAlives
+
+This can be found on branch [test-2](https://github.com/DynamicDevices/TTGO-T-Call-PlatformIO/tree/test-2)
+
+- TCP Keep Alive is set 30s. 15s would be preferable to emulate PubSubClient default behaviour but the minimum the SIM800L modem will accept is 30s so we use this.
+- MQTT Keep Alive set to 65535s we will effectively ignore MQTT KeepAlives for this test
+
+Other test behaviour is as in Test One
+
+On the server side we run tshark with
+
+`tshark -P -b duration:3600 -f "net 193.181.0.0/16" -w ./mqtt-test-1.pcap`
+
+This is to capture the subnet the modem connections are coming in on as IP addresses change each time, and logs to file
+
+#### Results & Analysis
+
+The results are
+
+```
+    4 39.810819549 193.181.246.227 ? 10.21.21.9   TCP 78 14240 ? 1883 [SYN] Seq=0 Win=10880 Len=0 MSS=1360 WS=1 SACK_PERM=1 TSval=4316 TSecr=0
+    5 39.810841952   10.21.21.9 ? 193.181.246.227 TCP 66 1883 ? 14240 [SYN, ACK] Seq=0 Ack=1 Win=64240 Len=0 MSS=1460 SACK_PERM=1 WS=128
+    6 40.047828120 193.181.246.227 ? 10.21.21.9   TCP 54 14240 ? 1883 [ACK] Seq=1 Ack=1 Win=10880 Len=0
+    7 40.226250994 193.181.246.227 ? 10.21.21.9   MQTT 143 Connect Command
+    8 40.226296065   10.21.21.9 ? 193.181.246.227 TCP 54 1883 ? 14240 [ACK] Seq=1 Ack=90 Win=64256 Len=0
+   10 40.226717638   10.21.21.9 ? 193.181.246.227 MQTT 58 Connect Ack
+   11 40.588082612 193.181.246.227 ? 10.21.21.9   MQTT 103 Publish Message [GsmClientTest/868428046260778/lwtstatus]
+   12 40.631984087   10.21.21.9 ? 193.181.246.227 TCP 54 1883 ? 14240 [ACK] Seq=5 Ack=139 Win=64256 Len=0
+   13 40.647014276 193.181.246.227 ? 10.21.21.9   MQTT 95 Subscribe Request (id=2) [GsmClientTest/868428046260778/cmnd]
+   14 40.647034018   10.21.21.9 ? 193.181.246.227 TCP 54 1883 ? 14240 [ACK] Seq=5 Ack=180 Win=64256 Len=0
+   15 40.647165037   10.21.21.9 ? 193.181.246.227 MQTT 59 Subscribe Ack (id=2)
+   17 41.128348601 193.181.246.227 ? 10.21.21.9   TCP 54 14240 ? 1883 [ACK] Seq=180 Ack=10 Win=10880 Len=0
+   24 71.205810275 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   25 71.205833297   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=0
+   27 101.791613533 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   28 101.791631941   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=0
+   30 132.347505980 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   31 132.347526660   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=0
+   32 162.928970210 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   33 162.928989262   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=0
+   34 193.507341024 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   35 193.507372189   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=0
+   36 224.068715573 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   37 224.068734404   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=0
+   38 254.627856742 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   39 254.627875630   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=0
+   40 285.207834941 193.181.246.227 ? 10.21.21.9   TCP 54 [TCP Keep-Alive] 14240 ? 1883 [ACK] Seq=179 Ack=10 Win=10880 Len=0
+   41 285.207853921   10.21.21.9 ? 193.181.246.227 TCP 54 [TCP Keep-Alive ACK] 1883 ? 14240 [ACK] Seq=10 Ack=180 Win=64256 Len=
+```
+
