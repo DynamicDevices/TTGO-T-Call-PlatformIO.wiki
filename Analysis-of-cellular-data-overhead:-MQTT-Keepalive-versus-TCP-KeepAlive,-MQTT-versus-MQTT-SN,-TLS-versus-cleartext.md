@@ -1716,6 +1716,13 @@ KeepAlive Total is expected to be 108 bytes per KeepAlive or at 60s intervals 10
 
 Current firmware version is `Modem Info: SIM800 R14.18`
 
+```
+AT+CGMR
+Revision:1418B05SIM800L24
+
+OK
+```
+
 Looking at the TTGO T-CALL SIM800L we can set it to connect using TLS as follows
 
 ```
