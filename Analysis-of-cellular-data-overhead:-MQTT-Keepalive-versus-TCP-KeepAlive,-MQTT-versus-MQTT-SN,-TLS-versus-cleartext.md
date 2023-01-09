@@ -1711,3 +1711,25 @@ Capturing on 'eth0'
 ```
 
 KeepAlive Total is expected to be 108 bytes per KeepAlive or at 60s intervals 108 bytes/hour => 2.5Kb/day => 76 Kb/month
+
+## MQTT TLS Secured Communications
+
+Current firmware version is `Modem Info: SIM800 R14.18`
+
+Looking at the TTGO T-CALL SIM800L we can set it to connect using TLS as follows
+
+```
+09:24:17.249 > AT+CIPSSL=1
+09:24:17.249 > 
+09:24:17.249 > OK
+09:24:17.249 > AT+CIPSTART=0,"TCP","mqtt.dynamicdevices.co.uk",8883
+```
+
+When we connect to a Mosquitto server using TLS we get
+
+```
+1673255939: OpenSSL Error[0]: error:14209102:SSL routines:tls_early_post_process_client_hello:unsupported protocol
+1673255939: Client <unknown> disconnected: Protocol error.
+```
+It turns out this is because Debian no longer supports TLSv1/TLSv1.1
+
